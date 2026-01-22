@@ -108,6 +108,16 @@ func (c *Configuration) AddDefaultHeader(key string, value string) {
 	c.DefaultHeader[key] = value
 }
 
+// SetOSSIndexURL allows users to override the default OSS Index server URL
+func (c *Configuration) SetOSSIndexURL(url string) {
+	c.Servers = ServerConfigurations{
+		{
+			URL: url,
+			Description: "Custom OSS Index server",
+		},
+	}
+}
+
 // URL formats template on a index using given variables
 func (sc ServerConfigurations) URL(index int, variables map[string]string) (string, error) {
 	if index < 0 || len(sc) <= index {
